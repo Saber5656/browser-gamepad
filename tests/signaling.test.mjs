@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Signaling} from '../src/signaling.mjs';
+test('signaling: role認証と秘密viewer token',()=>{const s=new Signaling('admin-secret-long');assert.equal(s.principal('admin-secret-long'),'producer');assert.equal(s.principal(s.viewer),'viewer');assert.equal(s.principal('bad'),null);});
+test('signaling: offer/answerを相手だけに配送',()=>{const s=new Signaling('admin');s.send('producer',{session:s.id,type:'offer',payload:{type:'offer',sdp:'v=0'}});assert.equal(s.read('viewer',0).messages.length,1);assert.equal(s.read('producer',0).messages.length,0);});
+test('signaling: 役割逆転を拒否',()=>{const s=new Signaling('admin');assert.throws(()=>s.send('viewer',{session:s.id,type:'offer',payload:{}}));});
+test('signaling: セッション回転で古いトークンとメッセージを失効',()=>{const s=new Signaling('admin'),old=s.id,oldToken=s.viewer;s.reset();assert.equal(s.principal(oldToken),null);assert.throws(()=>s.send('producer',{session:old,type:'candidate',payload:{}}));});
+test('signaling: 大きいペイロードとNaN cursorを拒否',()=>{const s=new Signaling('admin');assert.throws(()=>s.send('producer',{session:s.id,type:'candidate',payload:{x:'x'.repeat(60000)}}));assert.throws(()=>s.read('viewer',NaN));});

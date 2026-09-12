@@ -1,0 +1,2 @@
+OPEN http://127.0.0.1:4104/#token=cloud-test-only-not-a-user-secret-20260912
+LAN公開・実機変更は自動実行しません。終了: Ctrl+C

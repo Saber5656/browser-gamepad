@@ -1,0 +1,26 @@
+{
+  "reviewedDate": "2026-09-12",
+  "repositoriesOrDocs": [
+    {
+      "name": "DRC-Sim",
+      "url": "https://github.com/opencma/drc-sim",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    },
+    {
+      "name": "DRC-Sim server",
+      "url": "https://github.com/opencma/drc-sim-c",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    },
+    {
+      "name": "DRC-Sim client",
+      "url": "https://github.com/opencma/drc-sim-client",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    }
+  ]
+}

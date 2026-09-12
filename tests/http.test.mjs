@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+import {makeServer,json,body,HttpError} from '../src/http.mjs';
+const token='test-secret-token-123456';
+async function setup(t){const s=makeServer({root:fileURLToPath(new URL('../public',import.meta.url)),token,route:async({req,res,url})=>{if(url.pathname==='/api/echo'){json(res,req.method==='POST'?await body(req):{ok:true});return true;}}});await new Promise(r=>s.listen(0,'127.0.0.1',r));t.after(()=>{s.closeAllConnections();s.close();});return `http://127.0.0.1:${s.address().port}`;}
+test('HTTP: APIはBearer認証必須',async t=>{const b=await setup(t);assert.equal((await fetch(b+'/api/echo')).status,401);assert.equal((await fetch(b+'/api/echo',{headers:{Authorization:`Bearer ${token}`}})).status,200);});
+test('HTTP: 異なるOriginは拒否',async t=>{const b=await setup(t);assert.equal((await fetch(b+'/api/echo',{headers:{Authorization:`Bearer ${token}`,Origin:'https://evil.example'}})).status,403);});
+test('HTTP: JSON型、サイズ、MIMEを検証',async t=>{const b=await setup(t),h={Authorization:`Bearer ${token}`,'Content-Type':'application/json'};for(const[x,status]of [['{',400],['[]',400],['x'.repeat(66000),413]])assert.equal((await fetch(b+'/api/echo',{method:'POST',headers:h,body:x})).status,status);assert.equal((await fetch(b+'/api/echo',{method:'POST',headers:{Authorization:`Bearer ${token}`},body:'x'})).status,415);});
+test('HTTP: 静的UIとCSP、未定義API',async t=>{const b=await setup(t);const r=await fetch(b+'/');assert.equal(r.status,200);assert.ok(r.headers.get('content-security-policy').includes("frame-ancestors 'none'"));assert.equal((await fetch(b+'/api/missing',{headers:{Authorization:`Bearer ${token}`}})).status,404);});

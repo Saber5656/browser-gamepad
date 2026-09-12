@@ -1,0 +1,8 @@
+import {randomBytes} from 'node:crypto';import {object,choice,text,integer} from './validation.mjs';import {HttpError,equalToken} from './http.mjs';
+export class Signaling{
+ constructor(admin){this.admin=admin;this.reset();}
+ reset(){this.id=randomBytes(12).toString('hex');this.viewer=randomBytes(24).toString('hex');this.messages=[];this.next=1;this.created=Date.now();}
+ principal(token){if(equalToken(token,this.admin))return'producer';if(Date.now()-this.created<4*3600_000&&equalToken(token,this.viewer))return'viewer';return null;}
+ send(role,raw){object(raw);if(raw.session!==this.id)throw new HttpError(409,'古いセッションです');const type=choice(raw.type,'type',['offer','answer','candidate','bye']);if(type==='offer'&&role!=='producer'||type==='answer'&&role!=='viewer')throw new HttpError(403,'この役割から送信できません');const payload=raw.payload;if(typeof payload!=='object'||payload===null||JSON.stringify(payload).length>50000)throw new HttpError(400,'payloadが不正です');if(type==='offer'||type==='answer'){if(payload.type!==type||typeof payload.sdp!=='string'||payload.sdp.length>48000)throw new HttpError(400,'SDPが不正です');}const msg={id:this.next++,session:this.id,from:role,to:role==='producer'?'viewer':'producer',type,payload};this.messages.push(msg);if(this.messages.length>512)this.messages.shift();return{ok:true,id:msg.id};}
+ read(role,after){integer(after,'after',0,Number.MAX_SAFE_INTEGER);if(this.messages.length&&after>0&&after<this.messages[0].id-1)throw new HttpError(409,'シグナル履歴が失われました。新しいセッションを作成してください');return{session:this.id,role,cursor:this.next-1,messages:this.messages.filter(m=>m.id>after&&m.to===role)};}
+}

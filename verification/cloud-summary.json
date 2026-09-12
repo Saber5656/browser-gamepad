@@ -1,0 +1,26 @@
+{
+  "createdUTC": "2026-09-12T00:28:49.096624+00:00",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "clang": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "cmake": "cmake version 3.31.6"
+  },
+  "suites": [
+    {
+      "project": "04-browser-gamepad",
+      "suite": "node",
+      "status": "PASS",
+      "exitCode": 0,
+      "testCount": 15,
+      "startedUTC": "2026-09-12T00:28:44.048778+00:00"
+    }
+  ],
+  "hardware": "NOT_RUN",
+  "targetBuild": "NOT_APPLICABLE_OR_NOT_IMPLEMENTED",
+  "browser": "BLOCKED_ENVIRONMENT"
+}
