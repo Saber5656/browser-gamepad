@@ -1,12 +1,11 @@
 from pathlib import Path
 import argparse
 BASE = Path(__file__).resolve().parents[1]
-NAMES = ['01-wiiu-desktop','02-pc-second-screen','03-direct-gamepad','04-browser-gamepad','05-wiiu-dualscreen','06-three-screen-game','07-xdy4800-linux-lab','08-xdy4800-ai-dictionary']
+NAMES = ['wiiu-desktop','pc-second-screen','direct-gamepad','browser-gamepad','wiiu-dualscreen','three-screen-game','xdy4800-linux-lab','xdy4800-ai-dictionary']
 ROOT = BASE if (BASE/NAMES[0]).exists() else BASE.parent
 DEFAULT = [1,2,3,4,5,6,8] if ROOT == BASE else [NAMES.index(BASE.name)+1]
 def put(path,text):
  path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8')
-from playwright.sync_api import sync_playwright,expect
 import subprocess,os,time,json,urllib.request,traceback,sys
 TOKEN='cloud-test-only-not-a-user-secret-20260912'
 processes=[];logs=[];results=[]
@@ -64,6 +63,8 @@ parser.add_argument('projects',type=int,nargs='*',choices=[1,2,3,4,5,6,8])
 a=parser.parse_args();selected=a.projects or DEFAULT
 for i in selected:
  if not (ROOT/NAMES[i-1]).is_dir():parser.error(f'project folder not found: {NAMES[i-1]}')
+from playwright.sync_api import sync_playwright,expect
+
 try:
  for i in selected:start(i)
  with sync_playwright() as pw:

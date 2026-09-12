@@ -1,0 +1,34 @@
+{
+  "date": "2026-09-12",
+  "environment": {
+    "os": "macOS 26.6.2",
+    "architecture": "arm64",
+    "node": "v26.0.0",
+    "python": "3.14.5",
+    "clang": "Apple clang 21.0.0"
+  },
+  "project": "browser-gamepad",
+  "checks": [
+    {
+      "layer": "node",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/http.test.mjs",
+        "tests/input.test.mjs",
+        "tests/integration.test.mjs",
+        "tests/signaling.test.mjs"
+      ],
+      "exit_code": 0,
+      "tests": 15,
+      "log": "local-baseline-node.txt"
+    }
+  ],
+  "browser_e2e": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "actual_llm": "NOT_APPLICABLE",
+  "browser_cli_help": "PASS",
+  "wiiu_target_build": "NOT_APPLICABLE",
+  "notes": "まず同一PCの2ブラウザで合成WebRTC映像と入力返送を確認する。実Wii U側のDRC-Sim映像・入力アダプターとスマホ実機確認は別の未完了段階。"
+}

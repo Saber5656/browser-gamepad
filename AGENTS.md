@@ -1,4 +1,4 @@
-# AGENTS.md — 04-browser-gamepad
+# AGENTS.md — browser-gamepad
 
 このディレクトリは独立プロジェクト。隣の案を同時改造しない。回答と記録は日本語。
 

@@ -33,3 +33,8 @@ Codexは出荷時ログを残したまま、ローカルの実行結果を`LOCAL
 | node | 15 | PASS |
 
 `verification/cloud-summary.json`と各ログに記録。Cのassert数をNode/Pythonのテスト件数へ足していない。
+
+
+## ローカル確認の追記（2026-09-12）
+
+番号を外した独立リポジトリへ取り込み、既存のローカルテストを実行して合格。出荷時記録は維持した。詳細は[LOCAL_RESULTS.md](LOCAL_RESULTS.md)と[機械可読な結果](verification/local-summary.json)。ブラウザE2E・実機はNOT_RUN。

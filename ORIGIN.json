@@ -1,0 +1,10 @@
+{
+  "archive": "04-browser-gamepad.zip",
+  "archive_sha256": "d66fa18de6e373b277b27e31fc44aa063a3f62b7f1aaa414d1cee61eb840745b",
+  "original_root": "04-browser-gamepad",
+  "directory": "browser-gamepad",
+  "import_date": "2026-09-12",
+  "original_import_commit": "65145e09af65c56db8476b4e25defd6739f3ba8c",
+  "original_file_count": 33,
+  "original_file_bytes_verified": true
+}
