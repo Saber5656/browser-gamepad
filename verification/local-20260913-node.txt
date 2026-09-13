@@ -1,0 +1,32 @@
+
+> browser-gamepad@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ HTTP: APIはBearer認証必須 (28.019208ms)
+✔ HTTP: 異なるOriginは拒否 (9.512583ms)
+✔ HTTP: JSON型、サイズ、MIMEを検証 (15.385833ms)
+✔ HTTP: 静的UIとCSP、未定義API (5.708834ms)
+✔ input: 正規化と境界 (2.460375ms)
+✔ input: NaN・範囲外・偽ボタンを拒否 (0.251667ms)
+✔ input: sequence重複と順序逆転を拒否 (0.381959ms)
+✔ input: タイムアウト時にボタンとタッチを必ず解放 (0.24575ms)
+✔ input: reset後はsequenceを再開できる (0.147458ms)
+✔ integration: 役割別HTTPシグナリングと入力ミラーの認可 (45.121125ms)
+✔ mirror: neutralPad は毎回独立したオブジェクトを返す (2.48ms)
+✔ mirror: 正常な入力を受理する (0.376916ms)
+✔ mirror: 許可外ボタン・範囲外axes・範囲外touchを拒否 (0.142667ms)
+✔ mirror: 重複・過去のseqと過大なbuttons配列を拒否 (0.067541ms)
+✔ mirror: ALLOWED_MIRROR_BUTTONS はMVP UIのA/B/方向キーのみ (0.167583ms)
+✔ signaling: role認証と秘密viewer token (1.664333ms)
+✔ signaling: offer/answerを相手だけに配送 (0.242584ms)
+✔ signaling: 役割逆転を拒否 (0.301375ms)
+✔ signaling: セッション回転で古いトークンとメッセージを失効 (0.323458ms)
+✔ signaling: 大きいペイロードとNaN cursorを拒否 (0.206791ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.071833

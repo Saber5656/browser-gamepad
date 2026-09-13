@@ -38,3 +38,12 @@ Codexは出荷時ログを残したまま、ローカルの実行結果を`LOCAL
 ## ローカル確認の追記（2026-09-12）
 
 番号を外した独立リポジトリへ取り込み、既存のローカルテストを実行して合格。出荷時記録は維持した。詳細は[LOCAL_RESULTS.md](LOCAL_RESULTS.md)と[機械可読な結果](verification/local-summary.json)。ブラウザE2E・実機はNOT_RUN。
+
+## ローカル確認の追記（2026-09-13）
+
+DataChannel入力ミラーの検証ロジックを`public/mirror.mjs`へ分離しTDDで追加。node testはPASS：20件（既存15件＋新規5件）。350ms失効・producer/viewer権限・session切替は既存実装のまま不具合なしと確認。ブラウザE2E（実WebRTC映像交換）とWii U実機接続はPlaywright未導入・Linux無線ドライバー不在によりNOT_RUN。詳細は[LOCAL_RESULTS.md](LOCAL_RESULTS.md)。
+
+
+## 今回の最終到達点（2026-09-13）
+
+Node 20件PASS。今回はPCの自動検証・資料照合まで。Wii U/GamePad/XD-Y4800を使った実機動作はNOT_RUN。詳細と最終ログはLOCAL_RESULTS.md。
